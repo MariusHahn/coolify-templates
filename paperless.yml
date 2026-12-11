@@ -1,14 +1,8 @@
 services:
-  broker:
-    image: docker.io/valkey/valkey:9-alpine
-    restart: unless-stopped
-    volumes:
-      - redisdata:/data
   paperless:
     image: ghcr.io/paperless-ngx/paperless-ngx:3.6.0
     restart: unless-stopped
     depends_on:
-      - broker
       - gotenberg
       - tika
     volumes:
@@ -18,7 +12,6 @@ services:
       - ./consume:/usr/src/paperless/consume
     env_file: docker-compose.env
     environment:
-      PAPERLESS_REDIS: redis://broker:6379
       PAPERLESS_DBHOST: ${POSTGRES_HOST}
       PAPERLESS_DBNAME: postgres
       PAPERLESS_DBUSER: ${POSTGRES_USER}
