@@ -10,7 +10,6 @@ services:
       - media:/usr/src/paperless/media
       - ./export:/usr/src/paperless/export
       - ./consume:/usr/src/paperless/consume
-    env_file: docker-compose.env
     environment:
       PAPERLESS_DBHOST: ${POSTGRES_HOST}
       PAPERLESS_DBNAME: postgres
@@ -26,7 +25,7 @@ services:
       PAPERLESS_TIKA_GOTENBERG_ENDPOINT: http://gotenberg:3000
       PAPERLESS_TIKA_ENDPOINT: http://tika:9998
   labels:
-      - coolify.traefik.middlewares=crowdsec@file
+      - traefik.http.routers.https-0-dxg5o3q4zsxq14epla69zbqb-paperless-598a.middlewares=gzip-no-media,crowdsec@file
 
   gotenberg:
     image: docker.io/gotenberg/gotenberg:8.38
